@@ -1,0 +1,400 @@
+/* ============================================================
+   ZOO KEEPER'S QUICK ANIMAL FACTS
+   Pass 2 — Modern Naturalist Field Guide CSS
+   Mobile-first · CSS Variables · Flex/Grid · Light + Dark
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   GOOGLE FONTS
+   ------------------------------------------------------------ */
+@import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,300;1,8..60,400&display=swap');
+
+
+/* ------------------------------------------------------------
+   CSS CUSTOM PROPERTIES — LIGHT MODE (default)
+   Naturalist Field Guide · Jungle / Savannah
+   ------------------------------------------------------------ */
+:root {
+  /* --- Core Palette --- */
+  --color-lion:          #b8975a;   /* Lion fur — warm yellow-tan, primary headings */
+  --color-khaki:         #c9b98a;   /* Khaki tan — secondary content text           */
+  --color-forest-deep:   #0f3019;   /* Deep forest green — app main background       */
+  --color-forest-light:  #3a4a18;   /* Olive/moss — app head, list background        */
+  --color-forest-mid:    #1a4a28;   /* Mid forest — card body panels                 */
+
+  /* --- Accent & Highlight --- */
+  --color-highlight:     #f2ead8;   /* Off-white warm parchment — text on dark green */
+  --color-darklight:     #2a2e1a;   /* Soft grey-black — contrast on light green     */
+  --color-floral:        #8a5fa8;   /* African violet / natural purple-pink          */
+
+  /* --- Highlight / Shadow Alpha Variants --- */
+  --color-highlight-soft:   rgba(242, 234, 216, 0.12);
+  --color-highlight-glow:   rgba(242, 234, 216, 0.22);
+  --color-darklight-soft:   rgba(30, 32, 18, 0.35);
+  --color-darklight-strong: rgba(15, 16, 8, 0.65);
+
+  /* --- Shadow System --- */
+  --shadow-card:
+    0 2px 4px var(--color-darklight-strong),
+    0 6px 16px var(--color-darklight-soft),
+    0 1px 0   var(--color-highlight-soft) inset;
+
+  --shadow-topcard:
+    0 -1px 3px var(--color-darklight-soft),
+    0  3px 8px var(--color-darklight-strong),
+    0  1px 0   var(--color-highlight-glow) inset;
+
+  --shadow-list:
+    2px 2px 8px var(--color-darklight-strong),
+    inset 0 1px 3px var(--color-darklight-soft);
+
+  /* --- Typography --- */
+  --font-title: 'Libre Baskerville', Georgia, serif;
+  --font-body:  'Source Serif 4', 'Times New Roman', serif;
+
+  /* --- Border Radii --- */
+  --radius-app:     10px;
+  --radius-card:     8px;
+  --radius-topcard:  6px 6px 0 0;
+  --radius-inner:    4px;
+
+  /* --- Spacing Scale --- */
+  --space-xs:  4px;
+  --space-sm:  8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+
+  /* --- Border Styles --- */
+  --border-outer:  3px ridge var(--color-forest-deep);
+  --border-card:   2px solid var(--color-forest-deep);
+  --border-inner:  1px solid rgba(15, 48, 25, 0.6);
+  --border-rule:   1px solid rgba(184, 151, 90, 0.18);
+}
+
+
+/* ------------------------------------------------------------
+   CSS CUSTOM PROPERTIES — DARK MODE
+   Nighttime Rainforest · Jaguar Observation Notes
+   ------------------------------------------------------------ */
+[data-theme="dark"] {
+  /* --- Core Palette --- */
+  --color-lion:          #d4a84b;   /* Amber-gold cat-eye — headings in dark mode    */
+  --color-khaki:         #c8cfc4;   /* Icy moonlit stone — secondary content text    */
+  --color-forest-deep:   #080e0a;   /* Blue-black jaguar — deepest background        */
+  --color-forest-light:  #0d1a10;   /* Deep jaguar green-black — panels/head         */
+  --color-forest-mid:    #111f14;   /* Dark moss — card body surfaces                */
+
+  /* --- Accent & Highlight --- */
+  --color-highlight:     #c8d8e8;   /* Icy watery light — text on dark zones         */
+  --color-darklight:     #1a2a1c;   /* Underleaf shadow — contrast on lighter panels */
+  --color-floral:        #7a3060;   /* Amazonian reddish-purple orchid               */
+
+  /* --- Highlight / Shadow Alpha Variants --- */
+  --color-highlight-soft:   rgba(160, 196, 220, 0.10);
+  --color-highlight-glow:   rgba(160, 196, 220, 0.18);
+  --color-darklight-soft:   rgba(5, 12, 6, 0.45);
+  --color-darklight-strong: rgba(3, 7, 4, 0.75);
+
+  /* --- Shadow System — same tokens, darker values --- */
+  --shadow-card:
+    0 2px 6px var(--color-darklight-strong),
+    0 8px 20px var(--color-darklight-soft),
+    0 1px 0   var(--color-highlight-soft) inset;
+
+  --shadow-topcard:
+    0 -1px 4px var(--color-darklight-soft),
+    0  4px 10px var(--color-darklight-strong),
+    0  1px 0    var(--color-highlight-glow) inset;
+
+  --shadow-list:
+    2px 2px 12px var(--color-darklight-strong),
+    inset 0 1px 4px var(--color-darklight-soft);
+}
+
+
+/* ------------------------------------------------------------
+   BASE RESET & DOCUMENT
+   ------------------------------------------------------------ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-forest-deep);
+  color: var(--color-khaki);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+
+/* ------------------------------------------------------------
+   APP HEADER
+   Sun-touched outer shell — olive/moss, warm
+   ------------------------------------------------------------ */
+.app-head {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-sm) var(--space-md);
+  margin: 0 0 var(--space-sm) 0;
+  border-bottom: var(--border-outer);
+  background-color: var(--color-forest-light);
+  box-shadow: var(--shadow-list);
+}
+
+.app-title {
+  font-family: var(--font-title);
+  font-size: clamp(1.6rem, 4vw, 2.6rem);
+  font-weight: 700;
+  color: var(--color-lion);
+  letter-spacing: 0.02em;
+  text-shadow: 0 1px 4px var(--color-darklight-strong);
+}
+
+
+/* ------------------------------------------------------------
+   APP MAIN
+   Deep forest interior — the guidebook body
+   ------------------------------------------------------------ */
+.app-main {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  min-height: 60vh;
+  padding: var(--space-md);
+  border: var(--border-outer);
+  border-radius: var(--radius-app);
+  background-color: var(--color-forest-deep);
+  font-family: var(--font-body);
+}
+
+
+/* ------------------------------------------------------------
+   TITLE BOX  (subtitle / descriptor under search)
+   ------------------------------------------------------------ */
+.title-box {
+  color: var(--color-khaki);
+  border: 1px dashed rgba(184, 151, 90, 0.35);
+  border-radius: var(--radius-inner);
+  font-size: clamp(0.65rem, 1.5vw, 0.8rem);
+  font-family: var(--font-body);
+  font-style: italic;
+  margin: 0 0 var(--space-md) 0;
+  padding: var(--space-xs) var(--space-sm);
+  color: var(--color-khaki);
+  opacity: 0.85;
+}
+
+
+/* ------------------------------------------------------------
+   SEARCH AREA
+   ------------------------------------------------------------ */
+.search-title {
+  font-family: var(--font-title);
+  font-size: clamp(1.2rem, 3vw, 1.8rem);
+  color: var(--color-lion);
+  margin-bottom: var(--space-sm);
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-md);
+}
+
+.submit-button {
+  font-family: var(--font-body);
+  font-size: clamp(0.75rem, 1.8vw, 0.9rem);
+  color: var(--color-highlight);
+  background-color: var(--color-floral);
+  border: 1px solid rgba(138, 95, 168, 0.5);
+  border-radius: var(--radius-inner);
+  padding: var(--space-xs) var(--space-md);
+  cursor: pointer;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 2px 6px var(--color-darklight-strong);
+}
+
+.submit-button:hover {
+  background-color: #9e72bc;
+  box-shadow: 0 3px 10px var(--color-darklight-strong);
+}
+
+
+/* ------------------------------------------------------------
+   ANIMAL LIST
+   Sun-touched outer wrapper — same olive shell as header
+   ------------------------------------------------------------ */
+.animal-list {
+  display: grid;
+
+  /* Mobile-first: 1 column */
+  grid-template-columns: 1fr;
+  gap: var(--space-md);
+
+  background-color: var(--color-forest-light);
+  margin: var(--space-sm) 0 0 0;
+  padding: var(--space-md);
+  border-radius: var(--radius-app);
+  border: var(--border-outer);
+  box-shadow: var(--shadow-list);
+}
+
+/* Tablet — 2 columns */
+@media (min-width: 600px) {
+  .animal-list {
+    grid-template-columns: repeat(2, minmax(240px, 1fr));
+  }
+}
+
+/* Desktop — 3 columns */
+@media (min-width: 900px) {
+  .animal-list {
+    grid-template-columns: repeat(3, minmax(240px, 1fr));
+  }
+}
+
+/* Wide desktop — 4 columns */
+@media (min-width: 1200px) {
+  .animal-list {
+    grid-template-columns: repeat(4, minmax(240px, 1fr));
+  }
+}
+
+
+/* ------------------------------------------------------------
+   ANIMAL CARD
+   Field note card with 3D lift
+   ------------------------------------------------------------ */
+.animal-card {
+  display: flex;
+  flex-direction: column;
+  border: var(--border-card);
+  border-radius: var(--radius-card);
+  background-color: var(--color-forest-mid);
+  color: var(--color-khaki);
+  box-shadow: var(--shadow-card);
+  overflow: visible; /* allows top-card tab to lift above */
+  position: relative;
+}
+
+
+/* ------------------------------------------------------------
+   TOP CARD — Classification & Geography
+   Sticky-tab effect: raised above card face
+   ------------------------------------------------------------ */
+.top-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  border-radius: var(--radius-topcard);
+  border: var(--border-card);
+  border-bottom: var(--border-rule);
+  background-color: #234d30;   /* slightly lighter than card body — tab lift */
+  padding: var(--space-sm) var(--space-md) var(--space-md) var(--space-md);
+  margin: -2px -2px 0 -2px;   /* bleeds slightly over card edges for tab illusion */
+  box-shadow: var(--shadow-topcard);
+  position: relative;
+  z-index: 1;
+}
+
+[data-theme="dark"] .top-card {
+  background-color: #152a1c;
+}
+
+.top-card-name {
+  font-family: var(--font-body);
+  font-size: clamp(0.65rem, 1.4vw, 0.78rem);
+  font-style: italic;
+  color: var(--color-khaki);
+  opacity: 0.8;
+  margin: 0;
+  padding: 0 0 var(--space-xs) 0;
+}
+
+.animal-title {
+  font-family: var(--font-title);
+  font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+  font-weight: 700;
+  color: var(--color-lion);
+  line-height: 1.2;
+  margin: 0;
+}
+
+.top-card-location {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-family: var(--font-body);
+  font-size: clamp(0.78rem, 1.6vw, 0.92rem);
+  color: var(--color-khaki);
+  margin: var(--space-xs) 0 0 0;
+  padding: var(--space-xs) 0 0 0;
+  border-top: var(--border-rule);
+}
+.top-card-location ul {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+}
+
+.top-card-location li {
+  padding-left: var(--space-sm);
+}
+
+/* ------------------------------------------------------------
+   MID CARD — Animal Facts (primary content)
+   ------------------------------------------------------------ */
+.mid-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  border-bottom: var(--border-rule);
+  background-color: rgba(15, 48, 25, 0.5);
+  padding: var(--space-md);
+  margin: 0;
+}
+
+
+/* ------------------------------------------------------------
+   BOTTOM CARD — Fun Facts & Threats (bonus section)
+   ------------------------------------------------------------ */
+.bottom-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  background-color: rgba(15, 48, 25, 0.3);
+  padding: var(--space-sm) var(--space-md) var(--space-md) var(--space-md);
+  border-radius: 0 0 var(--radius-card) var(--radius-card);
+  font-size: clamp(0.72rem, 1.5vw, 0.85rem);
+  color: var(--color-khaki);
+  opacity: 0.9;
+}
+
+
+/* ------------------------------------------------------------
+   APP FOOTER
+   ------------------------------------------------------------ */
+.app-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  font-family: var(--font-body);
+  font-size: clamp(0.6rem, 1.2vw, 0.72rem);
+  color: var(--color-khaki);
+  opacity: 0.7;
+  padding: var(--space-sm) var(--space-md);
+  border-top: var(--border-rule);
+  margin-top: var(--space-lg);
+}
